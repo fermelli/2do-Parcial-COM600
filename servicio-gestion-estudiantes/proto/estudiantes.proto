@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package estudiantes;
+
+message Estudiante {
+  string ci = 1;
+  string nombres = 2;
+  string apellidos = 3;
+  string carrera = 4;
+}
+
+message EstudianteRequest {
+  string ci = 1;
+}
+
+message EstudianteResponse {
+  Estudiante estudiante = 1;
+}
+
+service EstudianteService {
+  rpc ObtenerEstudiante (estudiantes.EstudianteRequest) returns (estudiantes.EstudianteResponse);
+}
+
